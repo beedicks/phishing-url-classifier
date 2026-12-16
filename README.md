@@ -1,5 +1,7 @@
 # Phishing URL Classifier
 
+[![Python checks](https://github.com/beedicks/phishing-url-classifier/actions/workflows/python-check.yml/badge.svg)](https://github.com/beedicks/phishing-url-classifier/actions/workflows/python-check.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
 A machine learning model that flags phishing URLs from the URL text alone. It engineers seven lightweight features from each URL and trains a Random Forest classifier with scikit-learn.
 
 ## Results
