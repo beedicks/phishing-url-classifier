@@ -10,10 +10,13 @@ import seaborn as sns
 
 # Gets the phishing URL dataset from a local CSV file #
 def main():
+    import os
+    os.makedirs("results", exist_ok=True)
     df = pd.read_csv("UCIDataset_PhiUSIIL.csv")
 
-    # The 'label' column is targeted #
-    df['label'] = df['label']
+    # In PhiUSIIL, label 1 = legitimate and 0 = phishing. #
+    # Flip it so phishing is the positive class (1) and the report reads the right way round. #
+    df['is_phishing'] = (df['label'] == 0).astype(int)
 
     # Function extracts numerical and boolean features from URLs #
     def extract_features(url):
@@ -35,7 +38,7 @@ def main():
 
     # Splits the features (X) and target labels (y) #
     X = features_df
-    y = df['label']
+    y = df['is_phishing']
 
     # Splits the dataset into training and test, keeps label distribution #
     X_train, X_test, y_train, y_test = train_test_split(X, y, stratify=y, test_size=0.2, random_state=42)
@@ -47,13 +50,14 @@ def main():
     # Predicts labels for the test set and prints evaluation #
     y_pred = clf.predict(X_test)
     print("=== Classification Report ===")
-    print(classification_report(y_test, y_pred))
+    print(classification_report(y_test, y_pred, target_names=['Legitimate', 'Phishing']))
     print("=== Confusion Matrix ===")
-    cm = confusion_matrix(y_test, y_pred)
+    cm = confusion_matrix(y_test, y_pred, labels=[0, 1])
     sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', xticklabels=['Legit', 'Phish'], yticklabels=['Legit', 'Phish'])
     plt.xlabel('Predicted')
     plt.ylabel('Actual')
     plt.title('Confusion Matrix')
+    plt.savefig('results/confusion_matrix.png', bbox_inches='tight')
     plt.show()
 
     # Lists feature importance scores determined by classifier #
@@ -64,6 +68,7 @@ def main():
     feat_series.plot(kind='bar', title="Feature Importance", figsize=(8, 4))
     plt.ylabel("Importance Score")
     plt.tight_layout()
+    plt.savefig('results/feature_importance.png', bbox_inches='tight')
     plt.show()
 
 # Main function if executing directly #

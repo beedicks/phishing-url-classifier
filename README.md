@@ -10,11 +10,13 @@ Trained on the [UCI PhiUSIIL Phishing URL Dataset](https://archive.ics.uci.edu/d
 
 | Metric | Legitimate | Phishing |
 |---|---|---|
-| Precision | 0.88 | 0.75 |
-| Recall | 0.58 | 0.94 |
-| F1 score | 0.70 | 0.84 |
+| Precision | 0.75 | 0.88 |
+| Recall | 0.94 | 0.58 |
+| F1 score | 0.84 | 0.70 |
 
-Overall accuracy is **79%**. The model catches **94% of phishing URLs**, which matters most for a first-line filter, at the cost of more false positives on legitimate sites.
+Overall accuracy is **79%**. When the model flags a URL as phishing it's right **88%** of the time, and it wrongly flags only about **6%** of legitimate URLs. The tradeoff is recall: it catches **58% of phishing URLs**, so on its own it's a cautious filter, not a complete one. URL text alone only gets you so far.
+
+> **Correction (Dec 2026):** an earlier version of this README reported 94% phishing recall. PhiUSIIL labels legitimate URLs as `1` and phishing as `0`, and the original script treated `1` as phishing, so the two classes were swapped in the report and the confusion matrix. The script now maps phishing to the positive class explicitly, and the results above and in `results/` are the same run with the labels corrected.
 
 ### Feature importance
 
@@ -44,7 +46,7 @@ python phishing_classifier.py
 
 - Add domain-age, TLD and WHOIS features
 - Compare against gradient boosting and logistic regression
-- Tune the decision threshold to balance recall and false positives
+- Tune the decision threshold and class weights to raise phishing recall while keeping false positives low
 
 ## About
 
