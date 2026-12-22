@@ -14,6 +14,8 @@ Trained on the [UCI PhiUSIIL Phishing URL Dataset](https://archive.ics.uci.edu/d
 | Recall | 0.94 | 0.58 |
 | F1 score | 0.84 | 0.70 |
 
+Of 20,189 phishing URLs in the test set, the model caught 11,728 and missed 8,461. It flagged 1,554 legitimate URLs as phishing.
+
 Overall accuracy is **79%**. When the model flags a URL as phishing it's right **88%** of the time, and it wrongly flags only about **6%** of legitimate URLs. The tradeoff is recall: it catches **58% of phishing URLs**, so on its own it's a cautious filter, not a complete one. URL text alone only gets you so far.
 
 > **Correction (Dec 2026):** an earlier version of this README reported 94% phishing recall. PhiUSIIL labels legitimate URLs as `1` and phishing as `0`, and the original script treated `1` as phishing, so the two classes were swapped in the report and the confusion matrix. The script now maps phishing to the positive class explicitly, and the results above and in `results/` are the same run with the labels corrected.
